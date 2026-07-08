@@ -1,0 +1,19 @@
+import jwt from "jsonwebtoken"
+
+const secretKey = "!@#$%^&*()"
+
+const token = jwt.sign(
+    { userid: "apple", role: "admin"},
+    secretKey,
+    { expiresIn: "1h"}
+)
+
+console.log("생성된토큰: ",token)
+
+// 2. 토큰 검증
+try {
+    const decoded = jwt.verify(token,secretKey)
+    console.log("검증된 토큰 내용: ", decoded)
+}catch(error){
+    console.log("토큰 검증 실패: ", error.message)
+}
